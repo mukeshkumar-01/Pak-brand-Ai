@@ -1,0 +1,44 @@
+{
+    "project_name": "PakBrand AI",
+    "project_title": "A Secure AI-Based Multi-Factor Framework for Brand Authentication",
+    "detection_model": "YOLOv8n",
+    "feature_extractor": "MobileNetV3 Large",
+    "feature_dimensions": 960,
+    "similarity_method": "Cosine Similarity",
+    "nearest_neighbors": 5,
+    "detection_confidence": 0.25,
+    "iou_threshold": 0.5,
+    "image_size": 416,
+    "classes": [
+        "Fresher Guava",
+        "Islamabad Tea",
+        "Kolson Slanty",
+        "LU Candi",
+        "LU Prince",
+        "Meezan Ultra Rich Tea",
+        "Shezan Apple",
+        "Sooper",
+        "Super Crisp",
+        "Supreme Tea",
+        "Tapal Danedar"
+    ],
+    "thresholds": {
+        "Fresher Guava": 0.8219520449638367,
+        "Islamabad Tea": 0.865809977054596,
+        "Kolson Slanty": 0.857221245765686,
+        "LU Candi": 0.7784663438796997,
+        "LU Prince": 0.7798572778701782,
+        "Meezan Ultra Rich Tea": 0.8914702534675598,
+        "Shezan Apple": 0.7512714266777039,
+        "Sooper": 0.8136417269706726,
+        "Super Crisp": 0.8727357983589172,
+        "Supreme Tea": 0.8642004728317261,
+        "Tapal Danedar": 0.8712936639785767
+    },
+    "visual_output": [
+        "Visual Match",
+        "Visual Anomaly",
+        "Unknown Product"
+    ],
+    "authenticity_requires_additional_verification": true
+}

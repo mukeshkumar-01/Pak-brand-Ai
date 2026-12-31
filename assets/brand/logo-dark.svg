@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 36" fill="none">
+  <rect x="2" y="2" width="32" height="32" rx="8" fill="#34D399"/>
+  <path d="M9.5 13V11C9.5 10.17 10.17 9.5 11 9.5H13" stroke="#0B0D10" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M23 9.5H25C25.83 9.5 26.5 10.17 26.5 11V13" stroke="#0B0D10" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M26.5 23V25C26.5 25.83 25.83 26.5 25 26.5H23" stroke="#0B0D10" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M13 26.5H11C10.17 26.5 9.5 25.83 9.5 25V23" stroke="#0B0D10" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M18 11.4L12.8 13.5V17.4C12.8 20.9 15 23.6 18 24.7C21 23.6 23.2 20.9 23.2 17.4V13.5L18 11.4Z" stroke="#0B0D10" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M15.4 17.7L17.2 19.5L20.8 15.7" stroke="#0B0D10" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="23.5" fill="#F5F7FA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.025em">PakBrand <tspan fill="#34D399" font-weight="500">AI</tspan></text>
+</svg>

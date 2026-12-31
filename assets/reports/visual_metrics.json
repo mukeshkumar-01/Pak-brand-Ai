@@ -1,0 +1,7 @@
+{
+    "accuracy": 0.9902597402597403,
+    "precision": 0.9435483870967742,
+    "recall": 0.9496753246753247,
+    "f1_score": 0.9466019417475728,
+    "evaluation_type": "Cross-product visual matching"
+}

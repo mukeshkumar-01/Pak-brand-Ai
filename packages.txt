@@ -1,0 +1,4 @@
+# Minimal Debian Linux OS packages for OpenCV headless & DejaVu fonts on Streamlit Community Cloud
+libglib2.0-0
+libgl1
+fonts-dejavu-core

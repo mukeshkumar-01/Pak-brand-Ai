@@ -1,0 +1,12 @@
+Product,Mean Similarity,Minimum,Maximum,Threshold,Samples
+Fresher Guava,0.8808,0.7667,0.9284,0.822,94
+Islamabad Tea,0.9003,0.8444,0.9503,0.8658,103
+Kolson Slanty,0.8857,-0.047,0.9306,0.8572,128
+LU Candi,0.8664,0.4754,0.9315,0.7785,120
+LU Prince,0.8403,0.6043,0.9142,0.7799,124
+Meezan Ultra Rich Tea,0.9253,0.8653,0.9659,0.8915,123
+Shezan Apple,0.8506,0.5503,0.9204,0.7513,130
+Sooper,0.8738,0.7361,0.9354,0.8136,90
+Super Crisp,0.9056,0.8514,0.9435,0.8727,120
+Supreme Tea,0.9088,0.7075,0.9497,0.8642,120
+Tapal Danedar,0.9174,0.831,0.9696,0.8713,128

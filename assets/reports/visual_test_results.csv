@@ -1,0 +1,12 @@
+Product,Threshold,Correct Acceptance %,Mismatch Rejection %,Mismatch Acceptance %
+Fresher Guava,0.822,90.91,100.0,0.0
+Islamabad Tea,0.8658,94.52,100.0,0.0
+Kolson Slanty,0.8572,98.08,100.0,0.0
+LU Candi,0.7785,95.31,97.46,2.54
+LU Prince,0.7799,98.18,99.64,0.36
+Meezan Ultra Rich Tea,0.8915,90.91,100.0,0.0
+Shezan Apple,0.7513,92.19,98.73,1.27
+Sooper,0.8136,100.0,97.94,2.06
+Super Crisp,0.8727,94.83,100.0,0.0
+Supreme Tea,0.8642,96.72,100.0,0.0
+Tapal Danedar,0.8713,94.64,100.0,0.0

@@ -1,0 +1,33 @@
+{
+  "mode": "FULL",
+  "sources": {
+    "pk": [
+      "object-detection-eoyke",
+      "grocery-dataset-q9fj2-nokrb",
+      1
+    ]
+  },
+  "epochs_requested": 15,
+  "resolution": 512,
+  "batch": 8,
+  "seed": 42,
+  "classes": [
+    "Fresher Guava",
+    "Islamabad Tea",
+    "Kolson Slanty",
+    "LU Candi",
+    "LU Prince",
+    "Meezan Ultra Rich Tea",
+    "Shezan Apple",
+    "Sooper",
+    "Super Crisp",
+    "Supreme Tea",
+    "Tapal Danedar"
+  ],
+  "task": "Product-line object detection, no authenticity labels",
+  "packages": {
+    "ultralytics": "8.4.268",
+    "torch": "2.14.1+cu130",
+    "roboflow-slim": "1.10.0"
+  }
+}

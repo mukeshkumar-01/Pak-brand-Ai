@@ -1,0 +1,1 @@
+"""PakBrand AI UI package."""

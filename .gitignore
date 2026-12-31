@@ -1,0 +1,35 @@
+# Python & Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Sensitive Cryptographic Keys (NEVER commit private keys)
+keys/*.pem
+!keys/.gitkeep
+
+# Local Runtime Data & Database
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/uploads/*
+data/product_images/*
+data/qr_exports/*
+data/cards/*
+!data/.gitkeep
+
+# Streamlit Secrets
+.streamlit/secrets.toml
+
+# OS, Editor & Archive Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.zip
+.vscode/
+.idea/

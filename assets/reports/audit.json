@@ -1,0 +1,52 @@
+{
+  "images": {
+    "train": 4426,
+    "val": 1279,
+    "test": 615
+  },
+  "images_by_class": {
+    "train": {
+      "Super Crisp": 418,
+      "LU Candi": 436,
+      "LU Prince": 388,
+      "Supreme Tea": 419,
+      "Meezan Ultra Rich Tea": 419,
+      "Sooper": 315,
+      "Islamabad Tea": 420,
+      "Tapal Danedar": 414,
+      "Kolson Slanty": 418,
+      "Shezan Apple": 405,
+      "Fresher Guava": 374
+    },
+    "val": {
+      "LU Prince": 124,
+      "Fresher Guava": 94,
+      "LU Candi": 120,
+      "Shezan Apple": 130,
+      "Tapal Danedar": 128,
+      "Super Crisp": 120,
+      "Meezan Ultra Rich Tea": 123,
+      "Kolson Slanty": 127,
+      "Supreme Tea": 120,
+      "Sooper": 90,
+      "Islamabad Tea": 103
+    },
+    "test": {
+      "LU Prince": 55,
+      "Shezan Apple": 64,
+      "Super Crisp": 58,
+      "Meezan Ultra Rich Tea": 55,
+      "LU Candi": 64,
+      "Supreme Tea": 61,
+      "Fresher Guava": 43,
+      "Islamabad Tea": 73,
+      "Tapal Danedar": 56,
+      "Kolson Slanty": 52,
+      "Sooper": 34
+    }
+  },
+  "audit": {
+    "no_selected_objects": 7817
+  },
+  "missing_from_test": []
+}

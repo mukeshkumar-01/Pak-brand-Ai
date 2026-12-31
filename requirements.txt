@@ -1,0 +1,24 @@
+# Core Streamlit & UI
+streamlit>=1.40.0
+plotly>=5.24.0
+pandas>=2.2.0
+numpy>=1.26.4,<3.0
+pillow>=10.4.0
+
+# Deep Learning & Computer Vision (CPU wheels recommended locally; PyPI Linux CPU compatible)
+torch>=2.4.0
+torchvision>=0.19.0
+ultralytics>=8.3.0
+opencv-python-headless>=4.10.0
+
+# Security, QR Codes & Reports
+cryptography>=43.0.0
+qrcode[pil]>=8.0
+reportlab>=4.2.0
+pyyaml>=6.0.1
+
+# Testing
+pytest>=8.3.0
+
+# Optional physical USB PC/SC NFC reader support (install on Windows/Linux with PC/SC drivers):
+# pyscard>=2.2.0

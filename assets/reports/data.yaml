@@ -1,0 +1,17 @@
+path: /content/PakBrand/FULL_20261231_082148_d3625/prepared_60bd1e
+train: train/images
+val: val/images
+names:
+- Fresher Guava
+- Islamabad Tea
+- Kolson Slanty
+- LU Candi
+- LU Prince
+- Meezan Ultra Rich Tea
+- Shezan Apple
+- Sooper
+- Super Crisp
+- Supreme Tea
+- Tapal Danedar
+nc: 11
+test: test/images
