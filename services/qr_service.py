@@ -196,15 +196,18 @@ class QRAuthService:
             self._key_source = "ephemeral_test"
             return
 
-        env_priv = get_secret_or_env("ED25519_PRIVATE_KEY_PEM")
-        env_pub = get_secret_or_env("ED25519_PUBLIC_KEY_PEM")
+        env_priv = get_secret_or_env("ED25519_PRIVATE_KEY_PEM") or get_secret_or_env("ED25519_PRIVATE_KEY")
+        env_pub = get_secret_or_env("ED25519_PUBLIC_KEY_PEM") or get_secret_or_env("ED25519_PUBLIC_KEY")
         if env_priv:
-            priv_obj = serialization.load_pem_private_key(env_priv.encode("utf-8"), password=None)
+            # Normalize escaped newlines from single-line env/TOML strings
+            norm_priv = env_priv.replace("\\n", "\n").strip()
+            priv_obj = serialization.load_pem_private_key(norm_priv.encode("utf-8"), password=None)
             if not isinstance(priv_obj, Ed25519PrivateKey):
                 raise TypeError("Configured ED25519_PRIVATE_KEY_PEM is not an Ed25519 private key.")
             self._private_key = priv_obj
             if env_pub:
-                pub_obj = serialization.load_pem_public_key(env_pub.encode("utf-8"))
+                norm_pub = env_pub.replace("\\n", "\n").strip()
+                pub_obj = serialization.load_pem_public_key(norm_pub.encode("utf-8"))
                 if not isinstance(pub_obj, Ed25519PublicKey):
                     raise TypeError("Configured ED25519_PUBLIC_KEY_PEM is not an Ed25519 public key.")
                 self._public_key = pub_obj

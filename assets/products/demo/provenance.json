@@ -1,0 +1,272 @@
+[
+  {
+    "product_code": "PKB-DEMO-0001",
+    "product_name": "Lay's Masala",
+    "image_file": "lays_masala.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0002",
+    "product_name": "Lay's French Cheese",
+    "image_file": "lays_french_cheese.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0003",
+    "product_name": "Lay's Salted",
+    "image_file": "lays_salted.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0004",
+    "product_name": "Kurkure Chutney Chaska",
+    "image_file": "kurkure_chutney_chaska.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0005",
+    "product_name": "Cheetos Flamin' Hot",
+    "image_file": "cheetos_flamin_hot.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0006",
+    "product_name": "Cheetos Cheese",
+    "image_file": "cheetos_cheese.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0007",
+    "product_name": "Kolson Slanty Jalapeno",
+    "image_file": "slanty_jalapeno.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0008",
+    "product_name": "Kolson Slanty Salted",
+    "image_file": "slanty_salted.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0009",
+    "product_name": "Super Crisp BBQ",
+    "image_file": "super_crisp_bbq.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0010",
+    "product_name": "Super Crisp Salted",
+    "image_file": "super_crisp_salted.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0011",
+    "product_name": "Peek Freans Sooper",
+    "image_file": "sooper_original.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0012",
+    "product_name": "LU Prince",
+    "image_file": "lu_prince.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0013",
+    "product_name": "LU Candi",
+    "image_file": "lu_candi.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0014",
+    "product_name": "Peek Freans Gluco",
+    "image_file": "gluco_biscuit.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0015",
+    "product_name": "Peek Freans Rio",
+    "image_file": "peek_freans_rio.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0016",
+    "product_name": "LU Gala",
+    "image_file": "lu_gala.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0017",
+    "product_name": "Oreo Original",
+    "image_file": "oreo_original.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0018",
+    "product_name": "Bisconni Cocomo",
+    "image_file": "bisconni_cocomo.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0019",
+    "product_name": "CandyLand ABC Jelly",
+    "image_file": "abc_jelly.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0020",
+    "product_name": "CandyLand Chilli Milli",
+    "image_file": "chilli_milli.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0021",
+    "product_name": "Ding Dong Bubble Gum",
+    "image_file": "ding_dong_bubble.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0022",
+    "product_name": "Cadbury Dairy Milk",
+    "image_file": "cadbury_dairy_milk.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0023",
+    "product_name": "Tapal Danedar",
+    "image_file": "tapal_danedar.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0024",
+    "product_name": "Brooke Bond Supreme Tea",
+    "image_file": "brooke_bond_supreme.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0025",
+    "product_name": "Islamabad Tea",
+    "image_file": "islamabad_tea.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0026",
+    "product_name": "Meezan Ultra Rich Tea",
+    "image_file": "meezan_ultra_rich_tea.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0027",
+    "product_name": "Shezan Apple",
+    "image_file": "shezan_apple.webp",
+    "exists": true,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0028",
+    "product_name": "Fresher Guava Nectar",
+    "image_file": "fresher_guava.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0029",
+    "product_name": "Pakola Ice Cream Soda",
+    "image_file": "pakola_ice_cream_soda.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  },
+  {
+    "product_code": "PKB-DEMO-0030",
+    "product_name": "Olper's Milk",
+    "image_file": "olpers_milk.webp",
+    "exists": false,
+    "source_type": "ai_generated_illustrative_mockup",
+    "source_url": "local-generated://nano-banana-studio-mockup",
+    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+  }
+]

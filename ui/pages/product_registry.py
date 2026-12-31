@@ -40,9 +40,9 @@ def render_product_registry(
             render_empty_state("No cards available", "Add a product first.", "credit_card")
 
     with tab_list:
-        c_s, c_b, c_c, c_st, c_so, c_add = st.columns([1.8, 0.95, 0.95, 0.85, 0.95, 0.95])
+        c_s, c_b, c_c, c_st, c_ai, c_so, c_add = st.columns([1.65, 0.85, 0.85, 0.8, 0.85, 0.85, 0.85])
         with c_s:
-            search = st.text_input("Search", placeholder="ID, name, serial, batch", key="reg_search", label_visibility="collapsed")
+            search = st.text_input("Search", placeholder="ID, name, serial, batch, NFC", key="reg_search", label_visibility="collapsed")
         with c_b:
             brands = ["all"] + identity.get_distinct_brands()
             brand_filter = st.selectbox("Brand", brands, format_func=lambda x: "All brands" if x == "all" else x, key="reg_brand", label_visibility="collapsed")
@@ -51,6 +51,8 @@ def render_product_registry(
             cat_filter = st.selectbox("Category", cats, format_func=lambda x: "All categories" if x == "all" else x, key="reg_cat", label_visibility="collapsed")
         with c_st:
             status_filter = st.selectbox("Status", ["all", "active", "revoked"], format_func=lambda x: "All status" if x == "all" else x.title(), key="reg_status", label_visibility="collapsed")
+        with c_ai:
+            ai_filter = st.selectbox("AI", ["all", "supported", "unsupported"], format_func=lambda x: {"all": "All AI", "supported": "AI supported", "unsupported": "Not trained"}[x], key="reg_ai_filter", label_visibility="collapsed")
         with c_so:
             sort_by = st.selectbox(
                 "Sort order",
@@ -62,20 +64,11 @@ def render_product_registry(
             if navigate_to and st.button("Add Product", type="primary", width="stretch", key="reg_add_btn"):
                 navigate_to("Add Product")
 
-        page_size = 10
+        view_mode = st.radio("View", ["Table", "Grid"], horizontal=True, key="reg_view_mode", label_visibility="collapsed")
+
+        page_size = 12 if view_mode == "Grid" else 10
         curr_page = int(st.session_state.get("reg_page", 1))
-        units, total_count = identity.list_registry_units(
-            search=search,
-            brand_filter=brand_filter,
-            category_filter=cat_filter,
-            status_filter=status_filter,
-            page=curr_page,
-            page_size=page_size,
-        )
-        total_pages = max(1, math.ceil(total_count / page_size))
-        if curr_page > total_pages:
-            curr_page = total_pages
-            st.session_state["reg_page"] = curr_page
+        if ai_filter == "all":
             units, total_count = identity.list_registry_units(
                 search=search,
                 brand_filter=brand_filter,
@@ -84,6 +77,37 @@ def render_product_registry(
                 page=curr_page,
                 page_size=page_size,
             )
+        else:
+            all_filtered, _ = identity.list_registry_units(
+                search=search,
+                brand_filter=brand_filter,
+                category_filter=cat_filter,
+                status_filter=status_filter,
+                page=1,
+                page_size=5000,
+            )
+            want_ai = 1 if ai_filter == "supported" else 0
+            all_filtered = [u for u in all_filtered if int(u.get("ai_supported") or 0) == want_ai]
+            total_count = len(all_filtered)
+            start = (curr_page - 1) * page_size
+            units = all_filtered[start : start + page_size]
+
+        total_pages = max(1, math.ceil(total_count / page_size))
+        if curr_page > total_pages:
+            curr_page = total_pages
+            st.session_state["reg_page"] = curr_page
+            if ai_filter == "all":
+                units, total_count = identity.list_registry_units(
+                    search=search,
+                    brand_filter=brand_filter,
+                    category_filter=cat_filter,
+                    status_filter=status_filter,
+                    page=curr_page,
+                    page_size=page_size,
+                )
+            else:
+                start = (curr_page - 1) * page_size
+                units = all_filtered[start : start + page_size]
 
         if sort_by == "Oldest first":
             units = sorted(units, key=lambda x: str(x.get("registered_at") or ""))
@@ -116,10 +140,12 @@ def render_product_registry(
             reg_d = html.escape(str(u["registered_at"])[:10])
             thumb = thumbnail_html(str(u.get("primary_image_path") or ""), str(u["product_name"]), size=40)
 
+            is_demo = str(u.get("product_code", "")).startswith("PKB-DEMO-")
+            demo_chip = f" {render_badge('Demo', 'info')}" if is_demo else ""
             rows_html.append(
                 f"<tr>"
                 f"<td><div style='display:flex;align-items:center;gap:0.7rem;'>{thumb}"
-                f"<div><a href='?product_id={pcode}' target='_self' style='font-weight:600;color:var(--pb-text);'>{pname}</a>"
+                f"<div><a href='?product_id={pcode}' target='_self' style='font-weight:600;color:var(--pb-text);'>{pname}</a>{demo_chip}"
                 f"<div style='font-size:0.76rem;color:var(--pb-muted);'>{brand} · <span class='pb-mono'>{pcode}</span></div></div></div></td>"
                 f"<td class='pb-mono' style='white-space:nowrap;'>{serial}</td>"
                 f"<td class='pb-mono' style='color:var(--pb-muted);white-space:nowrap;'>{batch}</td>"
@@ -143,22 +169,50 @@ def render_product_registry(
                 f"</div>"
             )
 
-        st.markdown(
-            html_block(
-                f"""
-                <div class="pb-desktop-table pb-table-wrap">
-                    <table class="pb-table">
-                        <thead>
-                            <tr><th>Product</th><th>Serial</th><th>Batch</th><th>NFC</th><th>QR</th><th>Status</th><th>Registered</th><th></th></tr>
-                        </thead>
-                        <tbody>{"".join(rows_html)}</tbody>
-                    </table>
-                </div>
-                <div class="pb-mobile-cards">{"".join(mobile_cards_html)}</div>
-                """
-            ),
-            unsafe_allow_html=True,
-        )
+        if view_mode == "Grid":
+            grid_cols = st.columns(3)
+            for idx, u in enumerate(units):
+                with grid_cols[idx % 3]:
+                    with st.container(border=True):
+                        pcode = html.escape(str(u.get("product_code")))
+                        pname = html.escape(str(u["product_name"]))
+                        brand = html.escape(str(u["brand_name"]))
+                        serial = html.escape(str(u["serial_number"]))
+                        is_demo = str(u.get("product_code", "")).startswith("PKB-DEMO-")
+                        ai_ok = int(u.get("ai_supported") or 0) == 1
+                        demo_tag = f" {render_badge('Demo', 'info')}" if is_demo else ""
+                        ai_tag = render_badge("AI Ready" if ai_ok else "Not trained", "success" if ai_ok else "neutral")
+                        st_b = render_badge(str(u["status"]).title(), "success" if u["status"] == "active" else "danger")
+                        thumb = thumbnail_html(str(u.get("primary_image_path") or ""), str(u["product_name"]), size=56)
+                        st.markdown(
+                            html_block(
+                                f"<div style='display:flex;gap:0.75rem;align-items:center;'>{thumb}"
+                                f"<div style='min-width:0;'><div style='font-weight:600;font-size:0.94rem;color:var(--pb-text);'>{pname}</div>"
+                                f"<div style='font-size:0.77rem;color:var(--pb-muted);'>{brand} · <span class='pb-mono'>{pcode}</span></div>"
+                                f"<div style='margin-top:0.35rem;display:flex;gap:0.3rem;flex-wrap:wrap;'>{st_b}{ai_tag}{demo_tag}</div></div></div>"
+                                f"<div style='margin-top:0.65rem;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--pb-muted);'>"
+                                f"<span class='pb-mono'>{serial}</span>"
+                                f"<a href='?product_id={pcode}' target='_self' style='font-weight:600;'>Open</a></div>"
+                            ),
+                            unsafe_allow_html=True,
+                        )
+        else:
+            st.markdown(
+                html_block(
+                    f"""
+                    <div class="pb-desktop-table pb-table-wrap">
+                        <table class="pb-table">
+                            <thead>
+                                <tr><th>Product</th><th>Serial</th><th>Batch</th><th>NFC</th><th>QR</th><th>Status</th><th>Registered</th><th></th></tr>
+                            </thead>
+                            <tbody>{"".join(rows_html)}</tbody>
+                        </table>
+                    </div>
+                    <div class="pb-mobile-cards">{"".join(mobile_cards_html)}</div>
+                    """
+                ),
+                unsafe_allow_html=True,
+            )
 
         st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
         p_l, p_m, p_r, p_e = st.columns([0.85, 1.5, 0.85, 1], vertical_alignment="center")

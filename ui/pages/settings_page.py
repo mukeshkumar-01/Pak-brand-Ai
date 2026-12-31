@@ -8,7 +8,22 @@ from typing import Any, Dict, Optional
 import streamlit as st
 
 from config.settings import VERSION, get_app_base_url, get_db_path, get_lan_ip
+from services.backup_service import create_backup_zip_bytes, get_backup_summary, restore_backup_zip
 from services.database import DatabaseService
+from services.demo_service import (
+    export_catalogue_xlsx_bytes,
+    export_demo_cards_zip_bytes,
+    export_demo_product_list_pdf_bytes,
+    export_demo_qr_zip_bytes,
+    list_demo_units,
+    regenerate_demo_qr_codes,
+    regenerate_missing_nfc,
+    remove_demo_data,
+    repair_missing_images,
+    seed_demo_products,
+    seed_demo_verification_scenarios,
+)
+from services.identity_service import IdentityService
 from services.pcsc_nfc import get_reader_status
 from services.qr_service import QRAuthService
 from ui.components import render_admin_auth_gate, render_badge, render_copy_button, render_kv_list, render_page_header
@@ -22,7 +37,8 @@ def render_settings_page(
     palette: Dict[str, str],
 ) -> None:
     render_page_header("Settings", "Manage appearance, public mobile links, administrator security, and system status.")
-    tab_gen, tab_acc, tab_sec = st.tabs(["General", "Account", "System & Security"])
+    is_admin = bool(st.session_state.get("auth_user") and st.session_state["auth_user"].get("role") == "admin")
+    tab_gen, tab_acc, tab_sec, tab_demo = st.tabs(["General", "Account", "System & Security", "Demo Data"])
 
     with tab_gen:
         with st.container(border=True):
@@ -144,3 +160,145 @@ def render_settings_page(
         if ai_health:
             with st.expander("Model health diagnostics"):
                 st.json(ai_health)
+
+    with tab_demo:
+        if not is_admin:
+            st.info("Sign in as an administrator in the Account tab to manage demo data.")
+            render_admin_auth_gate(db, key_prefix="demo_mgmt_auth")
+        else:
+            identity = IdentityService(db, qr_service)
+            demo_units = list_demo_units(identity)
+            with st.container(border=True):
+                st.markdown("**Demo Data Management**")
+                st.caption(
+                    f"{len(demo_units)} demo product(s) currently registered (`PKB-DEMO-*`). "
+                    "Actions never delete or modify genuine user-entered records."
+                )
+                d1, d2, d3, d4 = st.columns(4)
+                with d1:
+                    if st.button("Seed Demo Products", type="primary", width="stretch", key="dm_seed"):
+                        with st.spinner("Seeding 30 demo products..."):
+                            res = seed_demo_products(db, identity, actor_username=str(st.session_state["auth_user"]["username"]))
+                            sc = seed_demo_verification_scenarios(db, identity)
+                        st.success(
+                            f"Created {res['created_count']}, skipped {res['skipped_count']}, "
+                            f"failed {res['failed_count']}, scenarios added {sc}."
+                        )
+                        st.rerun()
+                with d2:
+                    if st.button("Repair Missing Images", width="stretch", key="dm_img"):
+                        fixed = repair_missing_images(db, identity)
+                        st.success(f"Repaired {fixed} product image(s).")
+                        st.rerun()
+                with d3:
+                    if st.button("Regenerate QR Codes", width="stretch", key="dm_qr"):
+                        with st.spinner("Reissuing signed QR codes..."):
+                            updated = regenerate_demo_qr_codes(db, identity)
+                        st.success(f"Regenerated {updated} signed QR code(s).")
+                        st.rerun()
+                with d4:
+                    if st.button("Generate Missing NFC", width="stretch", key="dm_nfc"):
+                        fixed_nfc = regenerate_missing_nfc(db, identity)
+                        st.success(f"Assigned {fixed_nfc} missing NFC reference(s).")
+                        st.rerun()
+
+                st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
+                if demo_units:
+                    e1, e2, e3, e4 = st.columns(4)
+                    with e1:
+                        st.download_button(
+                            "Catalogue (.xlsx)",
+                            export_catalogue_xlsx_bytes(identity),
+                            "PakBrand_Demo_Catalogue.xlsx",
+                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            width="stretch",
+                            key="dm_dl_xlsx",
+                        )
+                    with e2:
+                        st.download_button(
+                            "All QR Codes (.zip)",
+                            export_demo_qr_zip_bytes(identity),
+                            "PakBrand_Demo_QR_Codes.zip",
+                            "application/zip",
+                            width="stretch",
+                            key="dm_dl_qr",
+                        )
+                    with e3:
+                        st.download_button(
+                            "All Digital Cards (.zip)",
+                            export_demo_cards_zip_bytes(identity),
+                            "PakBrand_Digital_Cards.zip",
+                            "application/zip",
+                            width="stretch",
+                            key="dm_dl_cards",
+                        )
+                    with e4:
+                        st.download_button(
+                            "Product List (.pdf)",
+                            export_demo_product_list_pdf_bytes(identity),
+                            "Demo_Product_List.pdf",
+                            "application/pdf",
+                            width="stretch",
+                            key="dm_dl_pdf",
+                        )
+
+            st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
+            with st.expander("Remove Demo Data (destructive)"):
+                st.warning("Removes only `PKB-DEMO-*` products, `SIM-NFC-PK-*` tags, and synthetic `demo_scenario` logs.")
+                confirm_rm = st.checkbox("I confirm I want to remove all demo data", key="dm_rm_confirm")
+                if st.button("Remove Demo Data", disabled=not confirm_rm, key="dm_rm_btn"):
+                    stats = remove_demo_data(db)
+                    st.success(
+                        f"Removed {stats['products_removed']} demo product(s), "
+                        f"{stats['nfc_removed']} simulated NFC tag(s), and {stats['logs_removed']} demo log(s)."
+                    )
+                    st.rerun()
+
+            st.markdown("<div style='height:0.85rem'></div>", unsafe_allow_html=True)
+            with st.container(border=True):
+                st.markdown("**Backup & Recovery (SQLite Persistence)**")
+                st.warning(
+                    "Streamlit Community Cloud uses ephemeral local storage. Demo products are automatically "
+                    "re-initialized after a restart when the database is empty, **but newly registered products "
+                    "require regular backups**. Backup ZIPs never include Ed25519 private keys."
+                )
+                bs = get_backup_summary(db)
+                st.caption(
+                    f"Database: **{bs['db_size_kb']} KB** · Products: **{bs['products']}** "
+                    f"({bs['demo_products']} demo, {bs['custom_products']} custom) · "
+                    f"Logs: **{bs['verification_logs']}** · Images: **{bs['product_images']}** · "
+                    f"Signing key source: **`{qr_service.key_source}`**"
+                )
+                if qr_service.key_source != "secrets_or_env":
+                    st.info(
+                        "Configure `ED25519_PRIVATE_KEY_PEM` in Streamlit Secrets so previously issued "
+                        "QR and NFC signatures stay verifiable across cloud restarts."
+                    )
+                st.download_button(
+                    "Download Backup ZIP",
+                    create_backup_zip_bytes(db, key_fingerprint=qr_service.get_public_key_fingerprint()),
+                    "PakBrand_SQLite_Backup.zip",
+                    "application/zip",
+                    type="primary",
+                    key="bk_download_zip",
+                )
+                st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
+                with st.expander("Restore from Backup ZIP"):
+                    up_zip = st.file_uploader("Upload PakBrand backup ZIP", type=["zip"], key="bk_restore_file")
+                    r_mode = st.radio(
+                        "Restore mode",
+                        ["merge", "replace"],
+                        format_func=lambda m: "Merge (safe — preserve existing registrations)" if m == "merge" else "Replace (creates pre-restore safety backup)",
+                        key="bk_restore_mode",
+                    )
+                    confirm_rst = st.checkbox("I confirm I want to restore from this backup archive", key="bk_restore_confirm")
+                    if st.button("Restore Backup", disabled=(up_zip is None or not confirm_rst), key="bk_restore_btn"):
+                        try:
+                            out = restore_backup_zip(up_zip.getvalue(), db, mode=r_mode)
+                            st.success(
+                                f"Restore complete ({out['mode']}): merged {out['rows_merged']} row(s), "
+                                f"restored {out['images_restored']} image(s). Total products: {out['post_summary']['products']}."
+                            )
+                            st.rerun()
+                        except Exception as exc:
+                            st.error(f"Restore failed: {exc}")

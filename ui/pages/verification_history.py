@@ -28,7 +28,7 @@ def render_verification_history(db: DatabaseService, palette: Dict[str, str]) ->
     tab_logs, tab_susp = st.tabs(["All Scans", "Suspicious Events"])
 
     with tab_logs:
-        c1, c2, c3, c4 = st.columns([2, 1.2, 1.1, 0.95])
+        c1, c2, c3, c4, c5 = st.columns([1.8, 1.1, 1.0, 0.9, 0.9])
         with c1:
             search = st.text_input("Search", placeholder="ID, serial, product", key="hist_q", label_visibility="collapsed")
         with c2:
@@ -58,8 +58,20 @@ def render_verification_history(db: DatabaseService, palette: Dict[str, str]) ->
                 key="hist_cls",
                 label_visibility="collapsed",
             )
-        logs = db.list_verification_logs(search=search, decision_filter=dec_filter, class_filter=cls_filter, limit=500)
         with c4:
+            src_filter = st.selectbox(
+                "Records",
+                ["all", "real", "demo"],
+                format_func=lambda x: {"all": "All records", "real": "Real records", "demo": "Demo records"}[x],
+                key="hist_src_filter",
+                label_visibility="collapsed",
+            )
+        logs = db.list_verification_logs(search=search, decision_filter=dec_filter, class_filter=cls_filter, limit=500)
+        if src_filter == "demo":
+            logs = [r for r in logs if str(r.get("verified_by") or "") == "demo_scenario"]
+        elif src_filter == "real":
+            logs = [r for r in logs if str(r.get("verified_by") or "") != "demo_scenario"]
+        with c5:
             if logs:
                 st.download_button(
                     "Export CSV",

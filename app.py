@@ -80,6 +80,24 @@ def get_identity_service(_db: DatabaseService, _qr: QRAuthService) -> IdentitySe
     return IdentityService(_db, _qr)
 
 
+@st.cache_resource(show_spinner="Initializing demonstration catalogue...")
+def auto_bootstrap_demo_if_empty(_db: DatabaseService, _qr: QRAuthService) -> dict:
+    """Populate missing demo records ONLY when the SQLite database is empty (e.g. cloud cold start)."""
+    try:
+        from scripts.init_demo_db import init_demo_database
+
+        return init_demo_database(
+            base_url=get_app_base_url(_db),
+            only_if_empty=True,
+            include_scenarios=True,
+            create_backup=False,
+            db=_db,
+            qr_service=_qr,
+        )
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
 @st.cache_resource(show_spinner="Loading verification engine...")
 def load_ai_engine() -> tuple[PakBrandAIEngine | None, str | None]:
     try:
@@ -173,6 +191,7 @@ def _page_slug(page_name: str) -> str:
 def main() -> None:
     db = get_database_service()
     qr_service = get_qr_service()
+    auto_bootstrap_demo_if_empty(db, qr_service)
     nfc_service = get_nfc_service(db)
     identity = get_identity_service(db, qr_service)
 
