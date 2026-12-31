@@ -21,28 +21,28 @@
     "product_code": "PKB-DEMO-0003",
     "product_name": "Lay's Salted",
     "image_file": "lays_salted.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/51671.jpg?v=1795613667",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0004",
     "product_name": "Kurkure Chutney Chaska",
     "image_file": "kurkure_chutney_chaska.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/NewProject_67_9bfb15bd-a36a-4d3a-b023-ee5db7b0f82e.png?v=1739527742",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0005",
     "product_name": "Cheetos Flamin' Hot",
     "image_file": "cheetos_flamin_hot.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/NewProject_77.png?v=1690210403",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0006",
@@ -75,19 +75,19 @@
     "product_code": "PKB-DEMO-0009",
     "product_name": "Super Crisp BBQ",
     "image_file": "super_crisp_bbq.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://supercrisp.com.pk/wp-content/uploads/2025/01/barbq-pack.png",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0010",
     "product_name": "Super Crisp Salted",
     "image_file": "super_crisp_salted.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://supercrisp.com.pk/wp-content/uploads/2025/01/salted-pack.png",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0011",
@@ -111,28 +111,28 @@
     "product_code": "PKB-DEMO-0013",
     "product_name": "LU Candi",
     "image_file": "lu_candi.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/8961003010316.jpg?v=1690219553",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0014",
     "product_name": "Peek Freans Gluco",
     "image_file": "gluco_biscuit.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/NewProject-2024-11-22T101320.380.png?v=1732252418",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0015",
     "product_name": "Peek Freans Rio",
     "image_file": "peek_freans_rio.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/8964003593414_753a7a66-79f8-490f-9790-a7d20d51c1ea.jpg?v=1768911456",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0016",
@@ -165,19 +165,19 @@
     "product_code": "PKB-DEMO-0019",
     "product_name": "CandyLand ABC Jelly",
     "image_file": "abc_jelly.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/8961102504495_e76f82e0-5c05-4892-9cd9-7e8abaaff594.jpg?v=1727175826",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0020",
     "product_name": "CandyLand Chilli Milli",
     "image_file": "chilli_milli.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/0870572004818_1.jpg?v=1709821321",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0021",
@@ -201,28 +201,28 @@
     "product_code": "PKB-DEMO-0023",
     "product_name": "Tapal Danedar",
     "image_file": "tapal_danedar.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/NewProject-2025-10-01T115142.917.png?v=1759301542",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0024",
     "product_name": "Brooke Bond Supreme Tea",
     "image_file": "brooke_bond_supreme.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/BBSFRONT900GM.jpg?v=1703090147",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0025",
     "product_name": "Islamabad Tea",
     "image_file": "islamabad_tea.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://islamabadtea.pk/cdn/shop/files/IslamaabdteaLeafBlendpouch900gmpsdcopy.jpg?v=1750842308&width=1920",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0026",
@@ -246,27 +246,27 @@
     "product_code": "PKB-DEMO-0028",
     "product_name": "Fresher Guava Nectar",
     "image_file": "fresher_guava.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/8964000140567.jpg?v=1690214892",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0029",
     "product_name": "Pakola Ice Cream Soda",
     "image_file": "pakola_ice_cream_soda.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/NewProject_2_21cf82b2-79b5-4e90-8a1a-c0e0a26d13db.png?v=1743058045",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   },
   {
     "product_code": "PKB-DEMO-0030",
     "product_name": "Olper's Milk",
     "image_file": "olpers_milk.webp",
-    "exists": false,
-    "source_type": "ai_generated_illustrative_mockup",
-    "source_url": "local-generated://nano-banana-studio-mockup",
-    "note": "Illustrative AI-generated ecommerce studio mockup created for university demonstration (no fake QR codes or authentication seals)."
+    "exists": true,
+    "source_type": "retail_or_manufacturer_catalog",
+    "source_url": "https://alfatah.pk/cdn/shop/files/Olper_s-UHT-1L-1080x1080.jpg?v=1713952155",
+    "note": "Product pack photograph fetched from official/retail catalog and optimized locally."
   }
 ]
