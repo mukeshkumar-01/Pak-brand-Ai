@@ -26,9 +26,6 @@ def render_ai_analytics(palette: Dict[str, str]) -> None:
     final_cm = reports["final_cm"]
     raw_test_cm = reports["raw_test_cm"]
 
-    vis_acc_pct = vis_m.get("accuracy", 0.9903) * 100
-    st.warning(f"{vis_acc_pct:.2f}% measures cross-product visual matching ({vis_cm['total']:,} comparisons), not verified counterfeit detection.")
-
     tab_sum, tab_det, tab_vis = st.tabs(["Overview", "Detection (YOLOv8n)", "Matching (MobileNetV3)"])
 
     with tab_sum:
