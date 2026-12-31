@@ -22,6 +22,7 @@ from config.settings import APP_NAME, PROJECT_ROOT, get_app_base_url, get_db_pat
 from services.database import DatabaseService, utc_now_iso
 from services.demo_catalog import DEMO_IMAGE_DIR_REL, get_demo_catalog
 from services.identity_service import IdentityService
+from services.product_image_service import to_portable_path
 from services.qr_service import QRAuthService
 
 DEMO_IMAGES_DIR: Path = PROJECT_ROOT / DEMO_IMAGE_DIR_REL
@@ -73,16 +74,14 @@ def seed_demo_products(
             skipped.append(pcode)
             continue
 
+        portable_img = f"{DEMO_IMAGE_DIR_REL}/{item['image_file']}"
         uploaded_imgs = (
-            [{"role": "front", "file_path": str(img_path), "original_filename": item["image_file"]}]
+            [{"role": "front", "file_path": portable_img, "original_filename": item["image_file"]}]
             if has_img
             else []
         )
         try:
-            desc = (
-                f"{item['description']} "
-                f"[DEMO DATA · Market: Pakistan · Image: illustrative studio mockup]"
-            )
+            desc = str(item["description"]).replace(" (demo catalogue record)", "").strip()
             unit = identity.register_complete_product(
                 product_name=item["product_name"],
                 brand_name=item["brand_name"],
@@ -193,16 +192,17 @@ def repair_missing_images(db: DatabaseService, identity: IdentityService) -> int
         prim = unit.get("primary_image_path") or ""
         if not prim or not Path(prim).is_file():
             with db._connect() as conn:
+                portable_img = to_portable_path(img_path)
                 conn.execute(
                     """
                     INSERT INTO product_images (product_id, product_unit_id, image_role, file_path, original_filename, uploaded_at)
                     VALUES (?, ?, 'front', ?, ?, ?)
                     """,
-                    (int(unit["product_id"]), int(unit["unit_id"]), str(img_path), item["image_file"], utc_now_iso()),
+                    (int(unit["product_id"]), int(unit["unit_id"]), portable_img, item["image_file"], utc_now_iso()),
                 )
                 conn.execute(
                     "UPDATE product_units SET image_path = ?, updated_at = ? WHERE id = ?",
-                    (str(img_path), utc_now_iso(), int(unit["unit_id"])),
+                    (portable_img, utc_now_iso(), int(unit["unit_id"])),
                 )
             repaired += 1
     return repaired

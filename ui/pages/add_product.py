@@ -278,7 +278,7 @@ def render_add_product(
                         st.error(msg_f)
 
             elif draft["nfc_mode"] == "simulated":
-                st.warning("Simulation mode — software demo identifier, not a physical NFC card read.")
+                st.warning("Simulated NFC — software identifier only, not a physical tag read.")
                 st.caption(f"Assigned ID on save: `{identity.preview_next_sim_nfc_number()}`")
 
             elif draft["nfc_mode"] == "physical":

@@ -140,12 +140,10 @@ def render_product_registry(
             reg_d = html.escape(str(u["registered_at"])[:10])
             thumb = thumbnail_html(str(u.get("primary_image_path") or ""), str(u["product_name"]), size=40)
 
-            is_demo = str(u.get("product_code", "")).startswith("PKB-DEMO-")
-            demo_chip = f" {render_badge('Demo', 'info')}" if is_demo else ""
             rows_html.append(
                 f"<tr>"
                 f"<td><div style='display:flex;align-items:center;gap:0.7rem;'>{thumb}"
-                f"<div><a href='?product_id={pcode}' target='_self' style='font-weight:600;color:var(--pb-text);'>{pname}</a>{demo_chip}"
+                f"<div><a href='?product_id={pcode}' target='_self' style='font-weight:600;color:var(--pb-text);'>{pname}</a>"
                 f"<div style='font-size:0.76rem;color:var(--pb-muted);'>{brand} · <span class='pb-mono'>{pcode}</span></div></div></div></td>"
                 f"<td class='pb-mono' style='white-space:nowrap;'>{serial}</td>"
                 f"<td class='pb-mono' style='color:var(--pb-muted);white-space:nowrap;'>{batch}</td>"
@@ -178,9 +176,7 @@ def render_product_registry(
                         pname = html.escape(str(u["product_name"]))
                         brand = html.escape(str(u["brand_name"]))
                         serial = html.escape(str(u["serial_number"]))
-                        is_demo = str(u.get("product_code", "")).startswith("PKB-DEMO-")
                         ai_ok = int(u.get("ai_supported") or 0) == 1
-                        demo_tag = f" {render_badge('Demo', 'info')}" if is_demo else ""
                         ai_tag = render_badge("AI Ready" if ai_ok else "Not trained", "success" if ai_ok else "neutral")
                         st_b = render_badge(str(u["status"]).title(), "success" if u["status"] == "active" else "danger")
                         thumb = thumbnail_html(str(u.get("primary_image_path") or ""), str(u["product_name"]), size=56)
@@ -189,7 +185,7 @@ def render_product_registry(
                                 f"<div style='display:flex;gap:0.75rem;align-items:center;'>{thumb}"
                                 f"<div style='min-width:0;'><div style='font-weight:600;font-size:0.94rem;color:var(--pb-text);'>{pname}</div>"
                                 f"<div style='font-size:0.77rem;color:var(--pb-muted);'>{brand} · <span class='pb-mono'>{pcode}</span></div>"
-                                f"<div style='margin-top:0.35rem;display:flex;gap:0.3rem;flex-wrap:wrap;'>{st_b}{ai_tag}{demo_tag}</div></div></div>"
+                                f"<div style='margin-top:0.35rem;display:flex;gap:0.3rem;flex-wrap:wrap;'>{st_b}{ai_tag}</div></div></div>"
                                 f"<div style='margin-top:0.65rem;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--pb-muted);'>"
                                 f"<span class='pb-mono'>{serial}</span>"
                                 f"<a href='?product_id={pcode}' target='_self' style='font-weight:600;'>Open</a></div>"

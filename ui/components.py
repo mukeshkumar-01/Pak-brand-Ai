@@ -48,13 +48,15 @@ def short_uid(uid: str) -> str:
     return f"{clean[:4]}…{clean[-6:]}"
 
 
+from services.product_image_service import get_image_mime_type, resolve_image_path
+
 def thumbnail_html(img_path: str, alt: str, size: int = 40) -> str:
-    """Return crisp product thumbnail HTML or a subtle vector placeholder."""
-    if img_path and Path(img_path).is_file():
+    """Return crisp product thumbnail HTML using portable cross-platform path resolution."""
+    resolved = resolve_image_path(img_path)
+    if resolved is not None and resolved.is_file():
         try:
-            raw = Path(img_path).read_bytes()
-            ext = Path(img_path).suffix.lower().lstrip(".") or "png"
-            mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext}"
+            raw = resolved.read_bytes()
+            mime = get_image_mime_type(resolved)
             b64 = base64.b64encode(raw).decode("ascii")
             return (
                 f"<img class='pb-thumb' style='width:{size}px;height:{size}px;' "
@@ -357,7 +359,7 @@ def render_nfc_simulation_banner() -> None:
     st.markdown(
         html_block(
             f'<div class="pb-sim-banner" role="note">{ICONS["nfc"]}'
-            f'<span><strong>Simulation mode</strong> — software demo only, not a physical NFC tag read.</span></div>'
+            f'<span><strong>Simulated NFC</strong> — software identifier only, not a physical tag read.</span></div>'
         ),
         unsafe_allow_html=True,
     )

@@ -645,6 +645,17 @@ class QRAuthService:
         if max(h, w) < 900:
             scale = 2.0
             candidates.append(cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC))
+        else:
+            # High-res cards or photos often contain a smaller dense QR region:
+            # add upscaled full-frame and right-half crop passes for reliable scanning.
+            candidates.append(cv2.resize(gray, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_CUBIC))
+            right_half = gray[:, int(w * 0.45) :]
+            if right_half.size > 0:
+                candidates.append(right_half)
+                candidates.append(cv2.resize(right_half, None, fx=2.0, fy=2.0, interpolation=cv2.INTER_CUBIC))
+                _, rh_otsu = cv2.threshold(right_half, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+                candidates.append(rh_otsu)
+                candidates.append(cv2.resize(rh_otsu, None, fx=2.0, fy=2.0, interpolation=cv2.INTER_NEAREST))
 
         # Thresholded variants for glare/shadows
         _, otsu = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)

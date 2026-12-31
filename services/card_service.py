@@ -19,6 +19,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from config.settings import APP_NAME
 from services.decision_engine import DISCLAIMER
 from services.pcsc_nfc import mask_nfc_number
+from services.product_image_service import resolve_image_path
 
 # Exact ISO/IEC 7810 ID-1 bank card size: 85.60 mm x 53.98 mm at 300 DPI
 CARD_WIDTH_MM = 85.60
@@ -186,9 +187,10 @@ def render_card_front_png(
     # Left: Product Photo Card (190x215)
     photo_box = (40, 132, 230, 347)
     draw.rounded_rectangle(photo_box, radius=16, fill=(241, 245, 249))
-    if product_image_path and Path(product_image_path).is_file():
+    resolved_thumb = resolve_image_path(product_image_path)
+    if resolved_thumb and resolved_thumb.is_file():
         try:
-            thumb = ImageOps.exif_transpose(Image.open(product_image_path)).convert("RGB")
+            thumb = ImageOps.exif_transpose(Image.open(resolved_thumb)).convert("RGB")
             thumb = ImageOps.fit(thumb, (182, 207), method=Image.Resampling.LANCZOS)
             base.paste(thumb, (44, 136))
         except Exception:
@@ -209,9 +211,9 @@ def render_card_front_png(
     draw.text((x_mid, 334), _truncate(str(unit.get("serial_number", "")), 24), font=_load_font(20, bold=True, mono=True), fill=(226, 232, 240))
 
     # Right: Large high-contrast integer-scaled scannable QR code on pure white quiet zone
-    qr_img = _generate_high_contrast_qr(qr_data, max_px=344)
+    qr_img = _generate_high_contrast_qr(qr_data, max_px=356)
     qr_w, qr_h = qr_img.size
-    qx, qy = CARD_W_PX - qr_w - 38, 114
+    qx, qy = CARD_W_PX - qr_w - 34, 108
     draw.rounded_rectangle([qx - 10, qy - 10, qx + qr_w + 10, qy + qr_h + 10], radius=14, fill=(255, 255, 255))
     base.paste(qr_img, (qx, qy))
     lbl_font = _load_font(15, bold=True)

@@ -62,7 +62,7 @@ def render_verification_history(db: DatabaseService, palette: Dict[str, str]) ->
             src_filter = st.selectbox(
                 "Records",
                 ["all", "real", "demo"],
-                format_func=lambda x: {"all": "All records", "real": "Real records", "demo": "Demo records"}[x],
+                format_func=lambda x: {"all": "All records", "real": "Live scans", "demo": "Automated checks"}[x],
                 key="hist_src_filter",
                 label_visibility="collapsed",
             )

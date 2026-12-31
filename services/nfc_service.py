@@ -24,7 +24,7 @@ class NFCVerificationResult:
 
 
 class NFCSimulationService:
-    """Software simulation of NFC tag binding and verification for academic demonstration."""
+    """Simulated NFC tag binding and lookup service."""
 
     def __init__(self, db: DatabaseService) -> None:
         self.db = db

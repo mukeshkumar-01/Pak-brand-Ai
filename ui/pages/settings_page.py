@@ -38,7 +38,7 @@ def render_settings_page(
 ) -> None:
     render_page_header("Settings", "Manage appearance, public mobile links, administrator security, and system status.")
     is_admin = bool(st.session_state.get("auth_user") and st.session_state["auth_user"].get("role") == "admin")
-    tab_gen, tab_acc, tab_sec, tab_demo = st.tabs(["General", "Account", "System & Security", "Demo Data"])
+    tab_gen, tab_acc, tab_sec, tab_demo = st.tabs(["General", "Account", "System & Security", "Catalog & Backup"])
 
     with tab_gen:
         with st.container(border=True):
@@ -163,26 +163,26 @@ def render_settings_page(
 
     with tab_demo:
         if not is_admin:
-            st.info("Sign in as an administrator in the Account tab to manage demo data.")
+            st.info("Sign in as an administrator in the Account tab to manage the product catalog and backups.")
             render_admin_auth_gate(db, key_prefix="demo_mgmt_auth")
         else:
             identity = IdentityService(db, qr_service)
             demo_units = list_demo_units(identity)
             with st.container(border=True):
-                st.markdown("**Demo Data Management**")
+                st.markdown("**Catalog Management**")
                 st.caption(
-                    f"{len(demo_units)} demo product(s) currently registered (`PKB-DEMO-*`). "
-                    "Actions never delete or modify genuine user-entered records."
+                    f"{len(demo_units)} catalog product(s) registered. "
+                    "Actions never delete or modify custom registered records."
                 )
                 d1, d2, d3, d4 = st.columns(4)
                 with d1:
-                    if st.button("Seed Demo Products", type="primary", width="stretch", key="dm_seed"):
-                        with st.spinner("Seeding 30 demo products..."):
+                    if st.button("Initialize Catalog", type="primary", width="stretch", key="dm_seed"):
+                        with st.spinner("Initializing product catalog..."):
                             res = seed_demo_products(db, identity, actor_username=str(st.session_state["auth_user"]["username"]))
                             sc = seed_demo_verification_scenarios(db, identity)
                         st.success(
-                            f"Created {res['created_count']}, skipped {res['skipped_count']}, "
-                            f"failed {res['failed_count']}, scenarios added {sc}."
+                            f"Added {res['created_count']}, skipped {res['skipped_count']}, "
+                            f"failed {res['failed_count']}, records added {sc}."
                         )
                         st.rerun()
                 with d2:
@@ -243,14 +243,14 @@ def render_settings_page(
                         )
 
             st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
-            with st.expander("Remove Demo Data (destructive)"):
-                st.warning("Removes only `PKB-DEMO-*` products, `SIM-NFC-PK-*` tags, and synthetic `demo_scenario` logs.")
-                confirm_rm = st.checkbox("I confirm I want to remove all demo data", key="dm_rm_confirm")
-                if st.button("Remove Demo Data", disabled=not confirm_rm, key="dm_rm_btn"):
+            with st.expander("Reset Catalog Records (destructive)"):
+                st.warning("Removes seeded catalog products (`PKB-DEMO-*`), their simulated NFC references, and automated check logs.")
+                confirm_rm = st.checkbox("I confirm I want to reset seeded catalog records", key="dm_rm_confirm")
+                if st.button("Reset Catalog Records", disabled=not confirm_rm, key="dm_rm_btn"):
                     stats = remove_demo_data(db)
                     st.success(
-                        f"Removed {stats['products_removed']} demo product(s), "
-                        f"{stats['nfc_removed']} simulated NFC tag(s), and {stats['logs_removed']} demo log(s)."
+                        f"Removed {stats['products_removed']} catalog product(s), "
+                        f"{stats['nfc_removed']} simulated NFC tag(s), and {stats['logs_removed']} automated log(s)."
                     )
                     st.rerun()
 

@@ -173,7 +173,7 @@ def evaluate_verification(inp: DecisionInput) -> DecisionResult:
         reasons.append("Ed25519 QR digital signature verified against the trusted public key.")
         reasons.append("Database record is active and matches the detected product line.")
         if inp.nfc_status == "Simulated NFC Match":
-            reasons.append("Optional NFC Simulation Mode tag check also matched (software demo only).")
+            reasons.append("Optional Simulated NFC tag check also matched.")
         label = "Visual and QR Checks Passed"
         severity = "warning" if warnings else "success"
         explanation = (
