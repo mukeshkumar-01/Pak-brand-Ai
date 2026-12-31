@@ -168,7 +168,7 @@ class IdentityService:
         nfc_card_uid: str = "",
         physical_uid: str = "",
         nfc_reader_name: str = "",
-        base_url: str = "http://localhost:8501",
+        base_url: str = "https://pakbrandai.streamlit.app",
         registered_by_id: Optional[int] = None,
         actor_username: str = "admin",
         custom_product_code: Optional[str] = None,
@@ -1043,7 +1043,7 @@ class IdentityService:
         self,
         raw_input: str,
         *,
-        allowed_base_url: str = "http://localhost:8501",
+        allowed_base_url: str = "https://pakbrandai.streamlit.app",
         increment_scan: bool = True,
     ) -> Dict[str, Any]:
         """
@@ -1205,7 +1205,7 @@ class IdentityService:
         card_uid: str = "",
         physical_uid: str = "",
         reader_name: str = "",
-        base_url: str = "http://localhost:8501",
+        base_url: str = "https://pakbrandai.streamlit.app",
         actor_username: str = "admin",
         reason: str = "Assigned / replaced NFC card",
     ) -> Dict[str, Any]:

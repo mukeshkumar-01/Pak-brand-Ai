@@ -209,15 +209,15 @@ def render_card_front_png(
     draw.text((x_mid, 334), _truncate(str(unit.get("serial_number", "")), 24), font=_load_font(20, bold=True, mono=True), fill=(226, 232, 240))
 
     # Right: Large high-contrast integer-scaled scannable QR code on pure white quiet zone
-    qr_img = _generate_high_contrast_qr(qr_data, max_px=316)
+    qr_img = _generate_high_contrast_qr(qr_data, max_px=344)
     qr_w, qr_h = qr_img.size
-    qx, qy = CARD_W_PX - qr_w - 40, 126
+    qx, qy = CARD_W_PX - qr_w - 38, 114
     draw.rounded_rectangle([qx - 10, qy - 10, qx + qr_w + 10, qy + qr_h + 10], radius=14, fill=(255, 255, 255))
     base.paste(qr_img, (qx, qy))
     lbl_font = _load_font(15, bold=True)
     lb = draw.textbbox((0, 0), "SCAN TO VERIFY", font=lbl_font)
     lbl_x = qx + max(0, (qr_w - (lb[2] - lb[0])) // 2)
-    draw.text((lbl_x, qy + qr_h + 18), "SCAN TO VERIFY", font=lbl_font, fill=(110, 231, 183))
+    draw.text((lbl_x, qy + qr_h + 14), "SCAN TO VERIFY", font=lbl_font, fill=(110, 231, 183))
 
     # Bottom metallic-dark strip with Auth / NFC mode / ID-1 mark
     draw.line([40, 495, CARD_W_PX - 40, 495], fill=line_col, width=2)

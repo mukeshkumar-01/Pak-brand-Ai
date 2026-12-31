@@ -21,7 +21,7 @@ CARDS_EXPORT_DIR: Path = DATA_DIR / "cards"
 KEYS_DIR: Path = PROJECT_ROOT / "keys"
 
 CUSTOM_AI_CLASS_LABEL = "Custom / Unsupported (AI Unavailable)"
-DEFAULT_APP_BASE_URL = "http://localhost:8501"
+DEFAULT_APP_BASE_URL = "https://pakbrandai.streamlit.app"
 
 YOLO_MODEL_PATH: Path = MODELS_DIR / "best.pt"
 MOBILENET_WEIGHTS_PATH: Path = MODELS_DIR / "mobilenet_features.pt"

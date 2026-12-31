@@ -43,9 +43,9 @@ PAYLOAD_TYPE = "PAKBRAND_AUTH"
 URL_PATTERN = re.compile(r"^\s*(https?|ftp|javascript|data|file):", re.IGNORECASE)
 
 
-def build_nfc_verification_url(token: str, base_url: str = "http://localhost:8501") -> str:
+def build_nfc_verification_url(token: str, base_url: str = "https://pakbrandai.streamlit.app") -> str:
     """Build a short NDEF-friendly verification URL carrying the separate N1 NFC signed token."""
-    base = (base_url or "http://localhost:8501").strip().rstrip("/")
+    base = (base_url or "https://pakbrandai.streamlit.app").strip().rstrip("/")
     encoded = urllib.parse.quote(token, safe=".-_")
     return f"{base}/?nfc={encoded}"
 
@@ -117,9 +117,9 @@ def _is_trusted_verification_host(hostname: str, allowed_base_url: Optional[str]
         return False
 
 
-def build_verification_url(token: str, base_url: str = "http://localhost:8501") -> str:
+def build_verification_url(token: str, base_url: str = "https://pakbrandai.streamlit.app") -> str:
     """Build a configurable verification URL carrying the signed QR token."""
-    base = (base_url or "http://localhost:8501").strip().rstrip("/")
+    base = (base_url or "https://pakbrandai.streamlit.app").strip().rstrip("/")
     encoded = urllib.parse.quote(token, safe=".-_")
     return f"{base}/?verify={encoded}"
 
@@ -310,7 +310,7 @@ class QRAuthService:
         auth_id: str,
         ai_class_name: str = "",
         batch_number: str = "",
-        base_url: str = "http://localhost:8501",
+        base_url: str = "https://pakbrandai.streamlit.app",
         product_id_num: Optional[int] = None,
     ) -> Dict[str, Any]:
         """Build and sign a compact v2 (PB2) identity token and verification URL.
@@ -350,7 +350,7 @@ class QRAuthService:
         product_code: str,
         serial_number: str,
         auth_id: str,
-        base_url: str = "http://localhost:8501",
+        base_url: str = "https://pakbrandai.streamlit.app",
     ) -> Dict[str, Any]:
         """
         Create a SHORT, separate domain-separated Ed25519 signed NFC token (N1.<id>.<sig>).

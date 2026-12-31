@@ -57,7 +57,7 @@ def render_settings_page(
 
             if st.button("Save changes", type="primary", key="set_save"):
                 db.set_setting("theme_mode", sel_mode)
-                db.set_setting("app_base_url", base_url.strip().rstrip("/") or "http://localhost:8501")
+                db.set_setting("app_base_url", base_url.strip().rstrip("/") or "https://pakbrandai.streamlit.app")
                 db.set_setting("duplicate_scan_warning_enabled", "true" if dup_warn else "false")
                 st.session_state["theme_mode"] = sel_mode
                 st.success("Preferences saved.")

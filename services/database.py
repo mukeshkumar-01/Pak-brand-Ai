@@ -223,7 +223,7 @@ class DatabaseService:
                 "duplicate_scan_warning_enabled": "true",
                 "auto_log_suspicious": "true",
                 "default_confidence_override": "",
-                "app_base_url": "http://localhost:8501",
+                "app_base_url": "https://pakbrandai.streamlit.app",
                 "organization_name": "Iqra University — PakBrand AI Lab",
             }
             now = utc_now_iso()
@@ -232,6 +232,16 @@ class DatabaseService:
                     "INSERT OR IGNORE INTO system_settings (setting_key, setting_value, updated_at) VALUES (?, ?, ?)",
                     (key, val, now),
                 )
+            # Upgrade legacy localhost default automatically while preserving custom LAN/domain settings
+            conn.execute(
+                """
+                UPDATE system_settings
+                SET setting_value = ?, updated_at = ?
+                WHERE setting_key = 'app_base_url'
+                  AND setting_value IN ('', 'http://localhost:8501', 'http://localhost:8501/')
+                """,
+                ("https://pakbrandai.streamlit.app", now),
+            )
 
     @staticmethod
     def _table_columns(conn: sqlite3.Connection, table_name: str) -> set[str]:
